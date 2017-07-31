@@ -6,6 +6,10 @@ The basic idea to fix this is to use key pairs rather than payment hashes, with 
 
 In a simple approach, user must reveal private key to collect funds (possible today with a fairly baroque bitcoin script), but could possibly be done with Schnorr signatures such that the signature itself reveals sufficient information to create the signature for the incoming tx.
 
+# Signature Aggregation
+
+Once in bitcoin, we can shrink the scripts and sigs FTW.
+
 # Splice-in/-out / Reanchoring
 
 # Multi-currency support / Atomic Swaps
