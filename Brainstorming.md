@@ -18,7 +18,14 @@ Once in bitcoin, we can shrink the scripts and sigs FTW.
 
 # Combining HTLC Transactions
 
-Is there a way to allow combining htlc transactions by avoiding SIGHASH_ALL on the input?
+We should use SIGHASH_SINGLE|SIGHASH_ANYONECANPAY to allow combination and fee-bumping.
+
+# Combining other transactions
+
+We could also use SIGHASH_SINGLE|SIGHASH_ANYONECANPAY for other no-dependents cases:
+
+1. Commitment tx with no HTLC outputs.
+2. The closing transaction.
 
 # Spontaneous Payments
 
