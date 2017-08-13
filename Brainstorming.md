@@ -58,5 +58,8 @@ We should standardize @tdryja's work on WatchTower, and perhaps include it so pe
 
 The watchtower protocol could allow us to ensure we have the latest state when we start, or we could entrust peers with an encrypted blob that it would return to us on restart, which we'd use to ensure we were up-to-date, or both.
 
+# Using Multiple `hops_data` Cells in the Onion
+
+There are 20 fixed-sized `hops_data` fields in the onion, but it would be possible to use (say) the high bit of the realm byte to indicate that the next `hops_data` is extra data to be consumed by this hop as well.  This would only require support on that particular node; it would be invisible to other nodes.  This would give an extra 65 bytes of data for that hop.
 
 # Open Questions
