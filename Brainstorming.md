@@ -50,6 +50,11 @@ The 12 byte limit is due to the fact that we are already using 20 bytes in the `
 
 The upside of this is that it still requires just one round-trip as compared to the hash-in-error method, but may produce weaker preimages since we only have 12 bytes of randomness available to mix in.
 
+# Invoicing Key
+
+BOLT 11 requires signing using the node id key, which is overkill.  We should allow an "invoice key" in `node_announce` and allow this to send sign the invoices.  This would not be backwards compatible, so would take a while to roll out.
+
+
 # Outsourcing Watching
 
 We should standardize @tdryja's work on WatchTower, and perhaps include it so peers can offer it by default (so that all would have to defect if an attack was to succeed).
