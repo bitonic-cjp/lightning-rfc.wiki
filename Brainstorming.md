@@ -62,4 +62,7 @@ The watchtower protocol could allow us to ensure we have the latest state when w
 
 There are 20 fixed-sized `hops_data` fields in the onion, but it would be possible to use (say) the high bit of the realm byte to indicate that the next `hops_data` is extra data to be consumed by this hop as well.  This would only require support on that particular node; it would be invisible to other nodes.  This would give an extra 65 bytes of data for that hop.
 
+# Streaming Payments
+
+See https://lists.linuxfoundation.org/pipermail/lightning-dev/2017-September/000757.html
 # Open Questions
