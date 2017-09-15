@@ -65,9 +65,14 @@ The watchtower protocol could allow us to ensure we have the latest state when w
 
 # Using Multiple `hops_data` Cells in the Onion
 
-There are 20 fixed-sized `hops_data` fields in the onion, but it would be possible to use (say) the high bit of the realm byte to indicate that the next `hops_data` is extra data to be consumed by this hop as well.  This would only require support on that particular node; it would be invisible to other nodes.  This would give an extra 65 bytes of data for that hop.
+There are 20 fixed-sized `hops_data` fields in the onion, but it would be possible to use (say) the high bit of the realm byte to indicate that the next `hops_data` is extra data to be consumed by this hop as well (perhaps followed by a number to indicate how many cells to consume).  This would only require support on that particular node; it would be invisible to other nodes.  This would give an extra 65 bytes of data per cell for that hop.
 
 # Streaming Payments
 
 See https://lists.linuxfoundation.org/pipermail/lightning-dev/2017-September/000757.html
+
+# Refunds
+
+It would be nice to be able to supply a (smaller) onion + metadata for anonymous return payments.  This has better privacy than simply including a return BOLT 11 payment encoding.
+
 # Open Questions
