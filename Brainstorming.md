@@ -75,4 +75,8 @@ See https://lists.linuxfoundation.org/pipermail/lightning-dev/2017-September/000
 
 It would be nice to be able to supply a (smaller) onion + metadata for anonymous return payments.  This has better privacy than simply including a return BOLT 11 payment encoding.
 
+# Fast Failure
+
+We could add an `htlc_will_fail` advisory msg, which applies to *uncommitted* HTLCs, but otherwise looks like `htlc_update_fail`.  Then we add `update_unadd_htlc` so if you receive the will-fail in time, you can unadd it before commitment.  This speeds failure a little, without making any significant protocol changes.
+
 # Open Questions
