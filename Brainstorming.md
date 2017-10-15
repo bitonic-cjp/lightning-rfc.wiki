@@ -29,26 +29,14 @@ We could also use SIGHASH_SINGLE|SIGHASH_ANYONECANPAY for other no-dependents ca
 
 # Spontaneous Payments
 
-## Paymenthash passed as error
-The sender of a spontaneous payment can start a bogus payment asking the recipient to return a `paymenthash`. The recipient generates a payment key and returns its hash as an error, so the sender can now perform a real payment using that hash. The advantage is that we still keep the receipt functionality of the payment key.
-
 ## Passing a transfer secret in the onion
 
-The main problem of spontaneous transfers is that the recipient needs to be the only other party that is able to reconstruct the `payment_secret` for the given `payment_hash`. We have an existing way of secretly communicating information to any hop along the route, namely the onion packet and its `per_hop` fields. So we could use the `per_hop` field for the recipient to pass a random secret that can be mixed with some public information to create the `payment_hash`.
+The main problem of spontaneous transfers is that the recipient needs to be the only other party that is able to reconstruct the `payment_secret` for the given `payment_hash`.
 
-The whole thing would work like this:
+The simplest construction is to use the SHA256() of the final onion shared secret as the payment_preimage (using the
+shared secret itself would let the previous node decrypt the onion and see that this payment was terminating).  This could be added to bolt11 by simply allowing the `p` field to be entirely omitted.
 
-1. Sender generates a 12 byte random `secret`
-2. The sender constructs the routing onion, putting the secret into the `per_hop` field destined for the recipient
-3. The sender computes a `payment_hash` as `payment_hash = Hash(Hash(recipient_id || secret))`
-4. The sender initiates the payment
-5. Upon receiving the transfer, the recipient notices that it is the last hop, and that it doesn't know the `payment_preimage` for the transfer
-6. The recipient extracts `secret` from the routing onion and computes `payment_preimage = Hash(recipient_id || secret)`
-7. The recipient can claim the transfer by using `payment_preimage` as the preimage.
-
-The 12 byte limit is due to the fact that we are already using 20 bytes in the `per_hop` field for other data, but we could possibly reclaim some of the fields if it isn't used for validation of the transfer. Notice that the hash-function to generate the `payment_preimage` does not necessarily have to be the same used in the HTLC and could be any pseudo-random function.
-
-The upside of this is that it still requires just one round-trip as compared to the hash-in-error method, but may produce weaker preimages since we only have 12 bytes of randomness available to mix in.
+Note that this does not provide proof-of-payment: that would seem to require a signature returned from the recipient somehow.
 
 # Invoicing Key
 
