@@ -25,7 +25,7 @@ We should use SIGHASH_SINGLE|SIGHASH_ANYONECANPAY to allow combination and fee-b
 We could also use SIGHASH_SINGLE|SIGHASH_ANYONECANPAY for other no-dependents cases:
 
 1. Commitment tx with no HTLC outputs.
-2. The closing transaction.
+2. The closing transaction (in which case we should change nVersion from 1 to 2!)
 
 # Spontaneous Payments
 
