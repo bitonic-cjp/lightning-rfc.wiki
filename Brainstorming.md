@@ -61,7 +61,7 @@ See https://lists.linuxfoundation.org/pipermail/lightning-dev/2017-September/000
 
 # Refunds
 
-It would be nice to be able to supply a (smaller) onion + metadata for anonymous return payments.  This has better privacy than simply including a return BOLT 11 payment encoding.
+It would be nice to be able to supply a (smaller) onion + metadata for anonymous return payments.  This has better privacy than simply including a return BOLT 11 payment encoding.  However, this doesn't work if the return onion has a failure, either.
 
 # Fast Failure
 
