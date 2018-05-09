@@ -6,6 +6,14 @@ The basic idea to fix this is to use key pairs rather than payment hashes, with 
 
 In a simple approach, user must reveal private key to collect funds (possible today with a fairly baroque bitcoin script), but could possibly be done with Schnorr signatures such that the signature itself reveals sufficient information to create the signature for the incoming tx (see https://joinmarket.me/blog/blog/flipping-the-scriptless-script-on-schnorr/) : https://youtu.be/3pd6xHjLbhs?t=6918
 
+# Symmetric CSV Delay
+
+Change the script of the remote output of all commitment transactions to
+require the full CSV delay. This acts as further incentive for both parties
+to mutually close instead of waiting for the other side to unilaterally
+close, and serves as punishment to misbehaving or unresponsive nodes that
+force the other endpoint to go to chain.
+
 # Signature Aggregation
 
 Once in bitcoin, we can shrink the scripts and sigs FTW.
