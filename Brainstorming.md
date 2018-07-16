@@ -20,6 +20,8 @@ Once in bitcoin, we can shrink the scripts and sigs FTW.
 
 # Splice-in/-out / Reanchoring
 
+ - Might interfere with the `option_upfront_shutdown_script` because splicing allows to sidestep that safety feature
+
 # Multi-currency support / Atomic Swaps
 
 # Dual funded channels
